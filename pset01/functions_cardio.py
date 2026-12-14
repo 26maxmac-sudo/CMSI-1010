@@ -1,19 +1,3 @@
-# ----------------------------------------------------------------------
-# This is the file functions_cardio.py
-#
-# The intent is to give you practice writing functions.
-#
-# Complete the functions below.
-#
-# Each function has a docstring that describes what it should do, but
-# please see the unit tests at the bottom of the file for more
-# specific examples of what each function should return.
-#
-# Do not change the tests at the bottom of the file. They are there for
-# you to check your work. Just run this file with `python` or `python3`
-# (whichever works for your system).
-# ----------------------------------------------------------------------
-
 
 def print_square(n):
     """
@@ -32,16 +16,14 @@ def is_odd(n):
     """
     Return True if n is odd, False otherwise.
     """
-    return True if n % 2 != 0 else False
+    return n % 2 != 0 
 
 
 def median_of_three(a, b, c):
     """
     Return the median of three numbers a, b, and c.
     """
-    numbers = [a, b, c]
-    numbers.sort()
-    return numbers[1]
+    return sorted([a, b, c])[1]
 
 
 def is_palindrome(s):
@@ -99,8 +81,6 @@ def longest_string(strings):
     If there are multiple strings with the same maximum length, return
     the first one encountered.
     """
-    if not strings:
-        return None
 
     longest = strings[0]
     for s in strings[1:]:
@@ -217,7 +197,7 @@ def test_collatz():
     ]
 
 
-# test_print_square()
+test_print_square()
 test_is_odd()
 test_median_of_three()
 test_factorial()
