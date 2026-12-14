@@ -2,6 +2,8 @@ import math
 
 
 class Rectangle:
+    """A rectangle with a width and a height."""
+
     def __init__(self, width, height):
         self.width = width
         self.height = height
@@ -17,6 +19,8 @@ class Rectangle:
 
 
 class Circle:
+    """A circle with a radius."""
+
     def __init__(self, radius):
         self.radius = radius
 
@@ -31,6 +35,8 @@ class Circle:
 
 
 class Song:
+    """A song with a title, an artist, and a duration in seconds."""
+
     def __init__(self, title, artist, duration):
         self.title = title
         self.artist = artist
@@ -44,6 +50,8 @@ class Song:
 
 
 class Playlist:
+    """An ordered list of songs that can be played in order."""
+
     def __init__(self):
         self.songs = []
 
