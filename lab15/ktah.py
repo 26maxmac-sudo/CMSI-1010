@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import math
+import random
 import pygame
 
 pygame.init()
@@ -10,6 +11,12 @@ clock = pygame.time.Clock()
 
 frozen = False
 UNFREEZE = pygame.USEREVENT + 1
+
+NUMBER_OF_ZOMBIES = 8
+ZOMBIE_MIN_RADIUS, ZOMBIE_MAX_RADIUS = 8, 60
+ZOMBIE_MIN_SPEED, ZOMBIE_MAX_SPEED = 0.5, 3.0
+ZOMBIE_ACCELERATION = 0.002     # added to each zombie's speed every frame
+SAFE_DISTANCE = 200             # zombies never start this close to the player
 
 
 @dataclass
@@ -62,12 +69,23 @@ class Zombie(Agent):
     color: tuple = (80, 255, 0)
 
 
+def random_zombie():
+    """A zombie with a random size, color, speed, and position, placed far
+    enough from the player that the game doesn't end immediately."""
+    radius = random.randint(ZOMBIE_MIN_RADIUS, ZOMBIE_MAX_RADIUS)
+    while True:
+        x = random.randint(radius, WIDTH - radius)
+        y = random.randint(radius, HEIGHT - radius)
+        if math.hypot(x - player.x, y - player.y) > SAFE_DISTANCE:
+            break
+    # Keep colors bright enough to stand out against the dark green background
+    color = tuple(random.randint(60, 255) for _ in range(3))
+    speed = random.uniform(ZOMBIE_MIN_SPEED, ZOMBIE_MAX_SPEED)
+    return Zombie(x=x, y=y, radius=radius, speed=speed, color=color)
+
+
 player = Player()
-zombies = [
-    Zombie(x=20, y=20, speed=1.8),
-    Zombie(x=WIDTH-20, y=20),
-    Zombie(x=20, y=HEIGHT-20, speed=2.5),
-    Zombie(x=WIDTH-50, y=HEIGHT-50, speed=0.9)]
+zombies = [random_zombie() for _ in range(NUMBER_OF_ZOMBIES)]
 
 
 def draw_scene():
@@ -78,6 +96,7 @@ def draw_scene():
     if not frozen:
         for zombie in zombies:
             zombie.move_towards((player.x, player.y))
+            zombie.speed += ZOMBIE_ACCELERATION
 
     screen.fill((0, 100, 0))     # paint the whole background
     player.draw()                # paint the things in the scene
